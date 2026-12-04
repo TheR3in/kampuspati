@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekir · KampüsPati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, oyuncu, kampüs topluluğu; telefonda QR okutunca açılan kedi kimlik kartı
+   IDEA: mama kabının yanındaki "kimlik kartı" ve kedinin karnesi
+   PICTURE: kedinin kendi illüstrasyonu, kendi rengindeki üst bantta büyük
+   COLOUR and TYPE: kedinin zemin rengi + koyu arduvaz + turuncu vurgu; Baloo 2 başlık, Nunito metin
+   LAYOUT: tek sütun, telefon öncelikli; üstte kart, altında durum, sağlık, eylemler, fon */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141c1f);--ink:light-dark(#1f2a2e,#eef3f2);--soft:light-dark(#eef3f2,#1f2a2e);--mute:light-dark(#5f6f72,#9fb0b2);--deep:#24464b;--acc:#e8843c;--ok:#2e7d6b;--mid:#c99a1e;--bad:#c8553d;--cat:#D6E7E1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--cat);color:#1f2a2e;padding:18px 0 26px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;opacity:.8}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.pic{width:min(300px,78vw);margin:10px auto 4px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+.pic svg{width:100%;height:auto;display:block}
+.hero h1{font-size:46px;text-align:center}
+.place{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{background:rgba(255,255,255,.7);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.sample{font-size:13px;text-align:center;margin-top:12px;opacity:.75}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i></i>KampüsPati · kedi kimlik kartı</div>
+    <div class="pic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Tekir illüstrasyonu">
+  
+  <ellipse cx="200" cy="374" rx="118" ry="13" fill="#000" opacity=".10"/>
+  <path d="M272 336 C330 330 360 290 344 236 C334 204 310 196 300 212" fill="none" stroke="#B9692C" stroke-width="34" stroke-linecap="round"/>
+  <path d="M272 336 C330 330 360 290 344 236 C334 204 310 196 300 212" fill="none" stroke="#EBA45E" stroke-width="26" stroke-linecap="round"/>
+  <path d="M200 168 C122 172 94 288 108 344 C116 372 284 372 292 344 C306 288 278 172 200 168 Z" fill="#EBA45E" stroke="#B9692C" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="292" rx="46" ry="58" fill="#F7E6D2"/>
+  
+    <g stroke="#C97A35" stroke-width="9" stroke-linecap="round" fill="none">
+      <path d="M200 86 L200 108"/><path d="M182 90 L186 110"/><path d="M218 90 L214 110"/>
+      <path d="M118 250 Q140 245 150 258"/><path d="M114 285 Q138 278 150 292"/>
+      <path d="M282 250 Q260 245 250 258"/><path d="M286 285 Q262 278 250 292"/>
+    </g>
+    <g stroke="#C97A35" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M318 214 L340 208"/><path d="M326 250 L350 250"/><path d="M314 286 L336 292"/>
+    </g>
+  <ellipse cx="168" cy="362" rx="28" ry="15" fill="#EBA45E" stroke="#B9692C" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="232" cy="362" rx="28" ry="15" fill="#EBA45E" stroke="#B9692C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 118 L132 40 L188 84 Z" fill="#EBA45E" stroke="#B9692C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M278 118 L268 40 L212 84 Z" fill="#EBA45E" stroke="#B9692C" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 104 L143 62 L172 86 Z" fill="#F2A7A0"/>
+  <path d="M262 104 L257 62 L228 86 Z" fill="#F2A7A0"/>
+  <ellipse cx="200" cy="148" rx="90" ry="78" fill="#EBA45E" stroke="#B9692C" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#C97A35" stroke-width="8" stroke-linecap="round" fill="none"><path d="M200 74 L200 100"/><path d="M180 78 L184 102"/><path d="M220 78 L216 102"/><path d="M114 140 L134 144"/><path d="M286 140 L266 144"/></g>
+  <ellipse cx="150" cy="178" rx="15" ry="9" fill="#F2A7A0" opacity=".55"/>
+  <ellipse cx="250" cy="178" rx="15" ry="9" fill="#F2A7A0" opacity=".55"/>
+  <ellipse cx="166" cy="146" rx="14" ry="17" fill="#D9B13B" stroke="#2A2A2A" stroke-width="3"/>
+  <ellipse cx="234" cy="146" rx="14" ry="17" fill="#D9B13B" stroke="#2A2A2A" stroke-width="3"/>
+  <ellipse cx="166" cy="147" rx="4.5" ry="12" fill="#1E1E1E"/>
+  <ellipse cx="234" cy="147" rx="4.5" ry="12" fill="#1E1E1E"/>
+  <circle cx="170" cy="140" r="3.5" fill="#fff"/><circle cx="238" cy="140" r="3.5" fill="#fff"/>
+  <path d="M191 170 L209 170 L200 181 Z" fill="#E07F86"/>
+  <path d="M200 181 Q193 194 182 190 M200 181 Q207 194 218 190" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#B9692C" stroke-width="2.5" stroke-linecap="round">
+    <path d="M160 178 L104 168"/><path d="M160 184 L104 190"/><path d="M240 178 L296 168"/><path d="M240 184 L296 190"/>
+  </g>
+</svg></div>
+    <h1>Merhaba, ben Tekir!</h1>
+    <div class="place"><span class="pill">Kütüphane merdivenleri</span><span class="pill">Turuncu tekir · Erkek · ~2 yaş</span></div>
+    <p class="sample">Prototip · bu sayfadaki bilgiler örnektir</p>
+  </div>
+</header>
+
+<style>
+.sec{padding-top:22px}
+.card{background:var(--soft);border-radius:20px;padding:18px}
+.bowl{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.dish{width:86px;height:86px;border-radius:50%;background:var(--bg);display:grid;place-items:center;position:relative;overflow:hidden;border:5px solid var(--deep)}
+.dish b{position:absolute;left:0;right:0;bottom:0;background:var(--acc);transition:height .6s ease}
+.dish span{position:relative;font-weight:800;font-size:14px;color:var(--ink)}
+.state{font-family:"Baloo 2",sans-serif;font-size:30px;line-height:1}
+.state.ok{color:var(--ok)}.state.mid{color:var(--mid)}.state.bad{color:var(--bad)}
+.mute{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fact{background:var(--bg);border-radius:14px;padding:10px 12px}
+.fact strong{display:block;font-size:20px;font-family:"Baloo 2",sans-serif;line-height:1.1;white-space:nowrap}
+</style>
+<section class="sec wrap" aria-labelledby="h-bowl">
+  <h2 id="h-bowl" style="font-size:24px;margin-bottom:10px">Mama kabım</h2>
+  <div class="card">
+    <div class="bowl">
+      <div class="dish" aria-hidden="true"><b id="fill" style="height:50%"></b><span>kap</span></div>
+      <div><div id="state" class="state mid">Yarı dolu</div><div id="note" class="mute">Akşama doğru doldurulmalı</div></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="mute">Son beslenme</span><strong id="last">08:15</strong></div>
+      <div class="fact"><span class="mute">Bu ay besleme</span><strong id="feeds">104</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.health{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.dot.ok{background:var(--ok)}.dot.wait{background:var(--mid)}
+.row b{display:block}
+</style>
+<section class="sec wrap" aria-labelledby="h-health">
+  <h2 id="h-health" style="font-size:24px;margin-bottom:10px">Sağlık karnem</h2>
+  <div class="health">
+    <div class="row"><div class="dot ok">✓</div><div><b>Aşı</b><span class="mute">Kuduz + karma aşı · Kasım 2026</span></div></div>
+    <div class="row"><div class="dot wait">…</div><div><b>Kısırlaştırma</b><span class="mute">Planlandı · Ocak 2027</span></div></div>
+    <div class="row"><div class="dot ok">♥</div><div><b>Hakkımda</b><span class="mute">Sınav haftasının moral koçu. Kütüphaneden çıkan herkesi kapıda karşılar.</span></div></div>
+  </div>
+</section>
+
+<style>
+.acts{display:grid;gap:10px}
+button{font:inherit;font-weight:800;font-size:17px;min-height:52px;border-radius:16px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.primary{background:var(--acc);color:#fff}
+.second{background:var(--deep);color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);opacity:0;background:var(--deep);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;transition:transform .35s ease,opacity .35s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<section class="sec wrap" aria-label="Destek ol">
+  <div class="acts">
+    <button class="primary" id="fed">Besledim, kaydet</button>
+    <button class="second" id="treat">Kahveme 10 TL mama ekle</button>
+  </div>
+</section>
+
+<style>
+.fund{background:var(--deep);color:#fff;border-radius:20px;padding:18px;margin-top:22px}
+.fund h2{font-size:22px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.nums div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.nums strong{display:block;font-family:"Baloo 2",sans-serif;font-size:24px;color:var(--acc);line-height:1;white-space:nowrap}
+.nums span{font-size:13px}
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar b{display:block;height:100%;width:62%;background:var(--acc)}
+.fund p{margin:8px 0 0;font-size:14px;opacity:.85}
+</style>
+<section class="wrap">
+  <div class="fund">
+    <h2>Kampüs mama fonu · Aralık</h2>
+    <div class="nums">
+      <div><strong>40 kg</strong><span>mama · 6.000 TL</span></div>
+      <div><strong>2</strong><span>kısırlaştırma</span></div>
+      <div><strong>1</strong><span>tedavi</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="Yaz tatili fonu yüzde 62 dolu"><b></b></div>
+    <p>Yaz tatili fonunun %62'si toplandı. Bağışların tamamı kedilere gider.</p>
+  </div>
+</section>
+
+<style>
+.others{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.others a{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px;color:var(--ink);text-decoration:none;font-weight:800;min-height:44px}
+.others a svg{width:52px;height:52px;display:block}
+</style>
+<section class="wrap" aria-labelledby="h-others">
+  <h2 id="h-others" style="font-size:22px;margin-top:22px">Diğer kedilerimiz</h2>
+  <div class="others"><a href="../pamuk/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Pamuk illüstrasyonu">
+  <rect width="400" height="400" rx="80" fill="#F6D9C2"/>
+  <ellipse cx="200" cy="374" rx="118" ry="13" fill="#000" opacity=".10"/>
+  <path d="M272 336 C330 330 360 290 344 236 C334 204 310 196 300 212" fill="none" stroke="#BDB6AA" stroke-width="34" stroke-linecap="round"/>
+  <path d="M272 336 C330 330 360 290 344 236 C334 204 310 196 300 212" fill="none" stroke="#F6F3EE" stroke-width="26" stroke-linecap="round"/>
+  <path d="M200 168 C122 172 94 288 108 344 C116 372 284 372 292 344 C306 288 278 172 200 168 Z" fill="#F6F3EE" stroke="#BDB6AA" stroke-width="4" stroke-linejoin="round"/>
+  
+  
+  <ellipse cx="168" cy="362" rx="28" ry="15" fill="#F6F3EE" stroke="#BDB6AA" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="232" cy="362" rx="28" ry="15" fill="#F6F3EE" stroke="#BDB6AA" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 118 L132 40 L188 84 Z" fill="#F6F3EE" stroke="#BDB6AA" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M278 118 L268 40 L212 84 Z" fill="#F6F3EE" stroke="#BDB6AA" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 104 L143 62 L172 86 Z" fill="#F2A7A0"/>
+  <path d="M262 104 L257 62 L228 86 Z" fill="#F2A7A0"/>
+  <ellipse cx="200" cy="148" rx="90" ry="78" fill="#F6F3EE" stroke="#BDB6AA" stroke-width="4" stroke-linejoin="round"/>
+  
+  <ellipse cx="150" cy="178" rx="15" ry="9" fill="#F2A7A0" opacity=".55"/>
+  <ellipse cx="250" cy="178" rx="15" ry="9" fill="#F2A7A0" opacity=".55"/>
+  <ellipse cx="166" cy="146" rx="14" ry="17" fill="#7CB66A" stroke="#2A2A2A" stroke-width="3"/>
+  <ellipse cx="234" cy="146" rx="14" ry="17" fill="#7CB66A" stroke="#2A2A2A" stroke-width="3"/>
+  <ellipse cx="166" cy="147" rx="4.5" ry="12" fill="#1E1E1E"/>
+  <ellipse cx="234" cy="147" rx="4.5" ry="12" fill="#1E1E1E"/>
+  <circle cx="170" cy="140" r="3.5" fill="#fff"/><circle cx="238" cy="140" r="3.5" fill="#fff"/>
+  <path d="M191 170 L209 170 L200 181 Z" fill="#E07F86"/>
+  <path d="M200 181 Q193 194 182 190 M200 181 Q207 194 218 190" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#BDB6AA" stroke-width="2.5" stroke-linecap="round">
+    <path d="M160 178 L104 168"/><path d="M160 184 L104 190"/><path d="M240 178 L296 168"/><path d="M240 184 L296 190"/>
+  </g>
+</svg><span>Pamuk<br><span class="mute" style="font-weight:600">Kantin önü</span></span></a><a href="../duman/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Duman illüstrasyonu">
+  <rect width="400" height="400" rx="80" fill="#F3E3A6"/>
+  <ellipse cx="200" cy="374" rx="118" ry="13" fill="#000" opacity=".10"/>
+  <path d="M272 336 C330 330 360 290 344 236 C334 204 310 196 300 212" fill="none" stroke="#5F6B73" stroke-width="34" stroke-linecap="round"/>
+  <path d="M272 336 C330 330 360 290 344 236 C334 204 310 196 300 212" fill="none" stroke="#96A2AB" stroke-width="26" stroke-linecap="round"/>
+  <path d="M200 168 C122 172 94 288 108 344 C116 372 284 372 292 344 C306 288 278 172 200 168 Z" fill="#96A2AB" stroke="#5F6B73" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="292" rx="46" ry="58" fill="#E9EDF0"/>
+  
+  <ellipse cx="168" cy="362" rx="28" ry="15" fill="#96A2AB" stroke="#5F6B73" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="232" cy="362" rx="28" ry="15" fill="#96A2AB" stroke="#5F6B73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M122 118 L132 40 L188 84 Z" fill="#96A2AB" stroke="#5F6B73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M278 118 L268 40 L212 84 Z" fill="#96A2AB" stroke="#5F6B73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 104 L143 62 L172 86 Z" fill="#F2A7A0"/>
+  <path d="M262 104 L257 62 L228 86 Z" fill="#F2A7A0"/>
+  <ellipse cx="200" cy="148" rx="90" ry="78" fill="#96A2AB" stroke="#5F6B73" stroke-width="4" stroke-linejoin="round"/>
+  
+  <ellipse cx="150" cy="178" rx="15" ry="9" fill="#F2A7A0" opacity=".55"/>
+  <ellipse cx="250" cy="178" rx="15" ry="9" fill="#F2A7A0" opacity=".55"/>
+  <ellipse cx="166" cy="146" rx="14" ry="17" fill="#E3A13A" stroke="#2A2A2A" stroke-width="3"/>
+  <ellipse cx="234" cy="146" rx="14" ry="17" fill="#E3A13A" stroke="#2A2A2A" stroke-width="3"/>
+  <ellipse cx="166" cy="147" rx="4.5" ry="12" fill="#1E1E1E"/>
+  <ellipse cx="234" cy="147" rx="4.5" ry="12" fill="#1E1E1E"/>
+  <circle cx="170" cy="140" r="3.5" fill="#fff"/><circle cx="238" cy="140" r="3.5" fill="#fff"/>
+  <path d="M191 170 L209 170 L200 181 Z" fill="#E07F86"/>
+  <path d="M200 181 Q193 194 182 190 M200 181 Q207 194 218 190" fill="none" stroke="#3A3A3A" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#5F6B73" stroke-width="2.5" stroke-linecap="round">
+    <path d="M160 178 L104 168"/><path d="M160 184 L104 190"/><path d="M240 178 L296 168"/><path d="M240 184 L296 190"/>
+  </g>
+</svg><span>Duman<br><span class="mute" style="font-weight:600">Otopark girişi</span></span></a></div>
+</section>
+
+<style>
+footer{padding:26px 0 40px;text-align:center}
+dialog{border:0;border-radius:20px;padding:22px;max-width:340px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,28,31,.55)}
+dialog h2{font-size:24px;margin-bottom:8px}
+dialog button{width:100%;margin-top:14px}
+</style>
+<footer class="wrap mute">KampüsPati prototipi · Girişimcilik ve İş Tasarımı dersi sunumu için hazırlanmıştır</footer>
+<dialog id="dlg">
+  <h2>Teşekkürler!</h2>
+  <p>Gerçek sürümde bu bağış kampüs kafesinin kasasında kahvenle birlikte alınır ve tamamı mama fonuna gider.</p>
+  <p class="mute">Bu bir prototiptir, ödeme alınmaz.</p>
+  <button class="primary" id="close">Tamam</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const key = "kp-tekir";
+  const $ = (id) => document.getElementById(id);
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { st = null; }
+  const name = "Tekir";
+  function fed(t, feeds) {
+    $("fill").style.height = "100%";
+    $("state").textContent = "Dolu"; $("state").className = "state ok";
+    $("note").textContent = "Az önce dolduruldu, teşekkürler";
+    $("last").textContent = t; $("feeds").textContent = feeds;
+  }
+  if (st && st.t) fed(st.t, st.feeds);
+  $("fed").addEventListener("click", () => {
+    const d = new Date();
+    const t = "Bugün " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const feeds = Number($("feeds").textContent) + 1;
+    fed(t, feeds);
+    try { localStorage.setItem(key, JSON.stringify({ t, feeds })); } catch (e) {}
+    const el = $("toast"); el.textContent = name + " artık tok. Kaydın için teşekkürler!";
+    el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2600);
+  });
+  $("treat").addEventListener("click", () => { const d = $("dlg"); if (d.showModal) d.showModal(); });
+  $("close").addEventListener("click", () => $("dlg").close());
+}
+</script>
+</body>
+</html>
