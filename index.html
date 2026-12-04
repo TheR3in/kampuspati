@@ -1,8 +1,185 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KampüsPati</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
-<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#141c1f);--ink:light-dark(#1f2a2e,#eef3f2);--soft:light-dark(#eef3f2,#1f2a2e)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
-.w{max-width:560px;margin:0 auto;padding:28px 18px}h1{font:800 44px/1.05 "Baloo 2",sans-serif;margin:0 0 6px}p{margin:0 0 20px;opacity:.75}
-a{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:var(--soft);border-radius:18px;padding:12px;margin-bottom:12px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px}a img{width:72px;height:72px;display:block;border-radius:50%;object-fit:cover}small{display:block;font-weight:400;font-size:14px;opacity:.7}</style></head>
-<body><div class="w"><h1>KampüsPati</h1><p>Kampüsün kedileri, kampüsün ailesi · prototip, bilgiler örnektir</p>
-<a href="pamuk/"><img src="pamuk/yuz.jpg" alt="" width="72" height="72"><span>Pamuk<small>Kantin önü</small></span></a><a href="tekir/"><img src="tekir/yuz.jpg" alt="" width="72" height="72"><span>Tekir<small>Kütüphane merdivenleri</small></span></a><a href="duman/"><img src="duman/yuz.jpg" alt="" width="72" height="72"><span>Duman<small>Otopark girişi</small></span></a>
-</div></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duman · KampüsPati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, oyuncu, kampüs topluluğu; telefonda QR okutunca açılan kedi kimlik kartı
+   IDEA: mama kabının yanındaki "kimlik kartı" ve kedinin karnesi
+   PICTURE: kedinin kendi illüstrasyonu, kendi rengindeki üst bantta büyük
+   COLOUR and TYPE: kedinin zemin rengi + koyu arduvaz + turuncu vurgu; Baloo 2 başlık, Nunito metin
+   LAYOUT: tek sütun, telefon öncelikli; üstte kart, altında durum, sağlık, eylemler, fon */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141c1f);--ink:light-dark(#1f2a2e,#eef3f2);--soft:light-dark(#eef3f2,#1f2a2e);--mute:light-dark(#5f6f72,#9fb0b2);--deep:#24464b;--acc:#e8843c;--ok:#2e7d6b;--mid:#c99a1e;--bad:#c8553d;--cat:#F3E3A6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--cat);color:#1f2a2e;padding:18px 0 26px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;opacity:.8}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+.pic{width:min(320px,80vw);margin:14px auto 12px}
+.pic img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:28px;border:6px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.hero h1{font-size:46px;text-align:center}
+.place{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{background:rgba(255,255,255,.7);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.sample{font-size:13px;text-align:center;margin-top:12px;opacity:.75}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i></i>KampüsPati · kedi kimlik kartı</div>
+    <div class="pic"><img src="foto.jpg" alt="Duman, Gri tekir kampüs kedisi" width="900" height="900"></div>
+    <h1>Merhaba, ben Duman!</h1>
+    <div class="place"><span class="pill">Otopark girişi</span><span class="pill">Gri tekir · Erkek · ~1 yaş</span></div>
+    <p class="sample">Prototip · bu sayfadaki bilgiler örnektir</p>
+  </div>
+</header>
+
+<style>
+.sec{padding-top:22px}
+.card{background:var(--soft);border-radius:20px;padding:18px}
+.bowl{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.dish{width:86px;height:86px;border-radius:50%;background:var(--bg);display:grid;place-items:center;position:relative;overflow:hidden;border:5px solid var(--deep)}
+.dish b{position:absolute;left:0;right:0;bottom:0;background:var(--acc);transition:height .6s ease}
+.dish span{position:relative;font-weight:800;font-size:14px;color:var(--ink)}
+.state{font-family:"Baloo 2",sans-serif;font-size:30px;line-height:1}
+.state.ok{color:var(--ok)}.state.mid{color:var(--mid)}.state.bad{color:var(--bad)}
+.mute{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fact{background:var(--bg);border-radius:14px;padding:10px 12px}
+.fact strong{display:block;font-size:20px;font-family:"Baloo 2",sans-serif;line-height:1.1;white-space:nowrap}
+</style>
+<section class="sec wrap" aria-labelledby="h-bowl">
+  <h2 id="h-bowl" style="font-size:24px;margin-bottom:10px">Mama kabım</h2>
+  <div class="card">
+    <div class="bowl">
+      <div class="dish" aria-hidden="true"><b id="fill" style="height:6%"></b><span>kap</span></div>
+      <div><div id="state" class="state bad">Boş</div><div id="note" class="mute">Mama bekliyor, ilk gören doldursun</div></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="mute">Son beslenme</span><strong id="last">Dün 18:30</strong></div>
+      <div class="fact"><span class="mute">Bu ay besleme</span><strong id="feeds">90</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.health{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.dot.ok{background:var(--ok)}.dot.wait{background:var(--mid)}
+.row b{display:block}
+</style>
+<section class="sec wrap" aria-labelledby="h-health">
+  <h2 id="h-health" style="font-size:24px;margin-bottom:10px">Sağlık karnem</h2>
+  <div class="health">
+    <div class="row"><div class="dot wait">!</div><div><b>Aşı</b><span class="mute">İlk karma aşı tamam · kuduz aşısı Aralık 2026</span></div></div>
+    <div class="row"><div class="dot wait">…</div><div><b>Kısırlaştırma</b><span class="mute">Planlandı · Ocak 2027</span></div></div>
+    <div class="row"><div class="dot ok">♥</div><div><b>Hakkımda</b><span class="mute">Kampüsün en genç sakini. Meraklı ama utangaç, mama saatini asla kaçırmaz.</span></div></div>
+  </div>
+</section>
+
+<style>
+.acts{display:grid;gap:10px}
+button{font:inherit;font-weight:800;font-size:17px;min-height:52px;border-radius:16px;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.primary{background:var(--acc);color:#fff}
+.second{background:var(--deep);color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);opacity:0;background:var(--deep);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;transition:transform .35s ease,opacity .35s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<section class="sec wrap" aria-label="Destek ol">
+  <div class="acts">
+    <button class="primary" id="fed">Besledim, kaydet</button>
+    <button class="second" id="treat">Kahveme 10 TL mama ekle</button>
+  </div>
+</section>
+
+<style>
+.fund{background:var(--deep);color:#fff;border-radius:20px;padding:18px;margin-top:22px}
+.fund h2{font-size:22px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.nums div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px}
+.nums strong{display:block;font-family:"Baloo 2",sans-serif;font-size:24px;color:var(--acc);line-height:1;white-space:nowrap}
+.nums span{font-size:13px}
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar b{display:block;height:100%;width:62%;background:var(--acc)}
+.fund p{margin:8px 0 0;font-size:14px;opacity:.85}
+</style>
+<section class="wrap">
+  <div class="fund">
+    <h2>Kampüs mama fonu · Aralık</h2>
+    <div class="nums">
+      <div><strong>40 kg</strong><span>mama · 6.000 TL</span></div>
+      <div><strong>2</strong><span>kısırlaştırma</span></div>
+      <div><strong>1</strong><span>tedavi</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="Yaz tatili fonu yüzde 62 dolu"><b></b></div>
+    <p>Yaz tatili fonunun %62'si toplandı. Bağışların tamamı kedilere gider.</p>
+  </div>
+</section>
+
+<style>
+.others{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.others a{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px;color:var(--ink);text-decoration:none;font-weight:800;min-height:44px}
+.others a img{width:52px;height:52px;flex:none;display:block;border-radius:50%;object-fit:cover}
+</style>
+<section class="wrap" aria-labelledby="h-others">
+  <h2 id="h-others" style="font-size:22px;margin-top:22px">Diğer kedilerimiz</h2>
+  <div class="others"><a href="../pamuk/"><img src="../pamuk/yuz.jpg" alt="" width="52" height="52" loading="lazy"><span>Pamuk<br><span class="mute" style="font-weight:600">Kantin önü</span></span></a><a href="../tekir/"><img src="../tekir/yuz.jpg" alt="" width="52" height="52" loading="lazy"><span>Tekir<br><span class="mute" style="font-weight:600">Kütüphane merdivenleri</span></span></a></div>
+</section>
+
+<style>
+footer{padding:26px 0 40px;text-align:center}
+dialog{border:0;border-radius:20px;padding:22px;max-width:340px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(20,28,31,.55)}
+dialog h2{font-size:24px;margin-bottom:8px}
+dialog button{width:100%;margin-top:14px}
+</style>
+<footer class="wrap mute">KampüsPati prototipi · Girişimcilik ve İş Tasarımı dersi sunumu için hazırlanmıştır</footer>
+<dialog id="dlg">
+  <h2>Teşekkürler!</h2>
+  <p>Gerçek sürümde bu bağış kampüs kafesinin kasasında kahvenle birlikte alınır ve tamamı mama fonuna gider.</p>
+  <p class="mute">Bu bir prototiptir, ödeme alınmaz.</p>
+  <button class="primary" id="close">Tamam</button>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const key = "kp-duman";
+  const $ = (id) => document.getElementById(id);
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { st = null; }
+  const name = "Duman";
+  function fed(t, feeds) {
+    $("fill").style.height = "100%";
+    $("state").textContent = "Dolu"; $("state").className = "state ok";
+    $("note").textContent = "Az önce dolduruldu, teşekkürler";
+    $("last").textContent = t; $("feeds").textContent = feeds;
+  }
+  if (st && st.t) fed(st.t, st.feeds);
+  $("fed").addEventListener("click", () => {
+    const d = new Date();
+    const t = "Bugün " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    const feeds = Number($("feeds").textContent) + 1;
+    fed(t, feeds);
+    try { localStorage.setItem(key, JSON.stringify({ t, feeds })); } catch (e) {}
+    const el = $("toast"); el.textContent = name + " artık tok. Kaydın için teşekkürler!";
+    el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2600);
+  });
+  $("treat").addEventListener("click", () => { const d = $("dlg"); if (d.showModal) d.showModal(); });
+  $("close").addEventListener("click", () => $("dlg").close());
+}
+</script>
+</body>
+</html>
